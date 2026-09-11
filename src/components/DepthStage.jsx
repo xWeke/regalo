@@ -14,6 +14,12 @@ export const SCROLL_PER_SECTION_VH = 150
 const FADE_IN_START = -2.2 * SPACING
 const FADE_IN_END = -0.6 * SPACING
 const ACTIVE_FROM = -0.5 * SPACING
+// Al retroceder, lo que se deja atrás se recoge antes: rango de fundido más corto
+// y el título se repliega en cuanto la sección empieza a alejarse.
+const BACK_FADE_START = -1.0 * SPACING
+const BACK_FADE_END = -0.35 * SPACING
+const BACK_ACTIVE_FROM = -0.2 * SPACING
+const lerp = (a, b, t) => a + (b - a) * t
 // Un elemento nunca se funde al acercarse: sigue creciendo, opaco, y se oculta de
 // golpe justo antes de cruzar el plano de perspectiva (CSS invierte lo que lo cruza).
 const NEAR_CUT = 0.97 * PERSPECTIVE
@@ -28,16 +34,16 @@ const smooth = (t) => {
 
 // z = posición de la sección respecto a la cámara. 0 = justo delante,
 // negativo = al fondo, positivo = ya ha pasado la cámara.
-function sectionOpacity(z) {
-  if (z <= FADE_IN_START || z >= SECTION_END) return 0
-  if (z < FADE_IN_END) return smooth((z - FADE_IN_START) / (FADE_IN_END - FADE_IN_START))
+function sectionOpacity(z, start = FADE_IN_START, end = FADE_IN_END) {
+  if (z <= start || z >= SECTION_END) return 0
+  if (z < end) return smooth((z - start) / (end - start))
   return 1
 }
 
 // 0 = fuera de rango, 1 = visible acercándose (fotos), 2 = protagonista (título)
-function sectionPhase(z) {
-  if (z <= FADE_IN_START || z >= SECTION_END) return 0
-  if (z > ACTIVE_FROM) return 2
+function sectionPhase(z, start = FADE_IN_START, activeFrom = ACTIVE_FROM) {
+  if (z <= start || z >= SECTION_END) return 0
+  if (z > activeFrom) return 2
   return 1
 }
 
@@ -84,7 +90,15 @@ export default function DepthStage({ sections, ready, locked = false, onActiveCh
       gsap.set(node, { autoAlpha: value })
     }
 
-    const apply = (progress) => {
+    // 0 = avanzando, 1 = retrocediendo; se suaviza para no provocar saltos de opacidad.
+    let back = 0
+
+    const apply = (progress, direction = 1) => {
+      back += ((direction < 0 ? 1 : 0) - back) * 0.18
+      const fadeStart = lerp(FADE_IN_START, BACK_FADE_START, back)
+      const fadeEnd = lerp(FADE_IN_END, BACK_FADE_END, back)
+      const activeFrom = lerp(ACTIVE_FROM, BACK_ACTIVE_FROM, back)
+
       const sceneZ = progress * (n - 1) * SPACING
       gsap.set(scene, { z: sceneZ })
 
@@ -92,7 +106,7 @@ export default function DepthStage({ sections, ready, locked = false, onActiveCh
       let changed = false
       els.forEach((el, i) => {
         const z = sceneZ - i * SPACING
-        gsap.set(el, { autoAlpha: sectionOpacity(z) })
+        gsap.set(el, { autoAlpha: sectionOpacity(z, fadeStart, fadeEnd) })
         // Solo se escribe en el tramo cercano; fuera de él la opacidad la gobiernan
         // las animaciones de entrada (collage, título) y no hay que pisarla.
         const visible = z > FADE_IN_START && z < SECTION_END
@@ -104,7 +118,7 @@ export default function DepthStage({ sections, ready, locked = false, onActiveCh
             gsap.set(node, { z: -z, '--zoom': PERSPECTIVE / (PERSPECTIVE - z) })
           }
         })
-        next[i] = sectionPhase(z)
+        next[i] = sectionPhase(z, fadeStart, activeFrom)
         if (next[i] !== phasesRef.current[i]) changed = true
       })
       if (changed) {
@@ -125,7 +139,7 @@ export default function DepthStage({ sections, ready, locked = false, onActiveCh
       trigger: spacerRef.current,
       start: 'top top',
       end: 'bottom bottom',
-      onUpdate: (self) => apply(self.progress),
+      onUpdate: (self) => apply(self.progress, self.direction),
     })
     apply(st.progress)
 

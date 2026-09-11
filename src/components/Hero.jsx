@@ -20,7 +20,7 @@ export default function Hero({ phase, onNext, onOpen }) {
       <div
         data-dolly
         className="relative flex flex-col items-center"
-        style={{ transformStyle: 'preserve-3d' }}
+        style={{ transformStyle: 'preserve-3d', width: 'max-content', flexShrink: 0 }}
       >
         <span
           className={`font-sans tracking-[0.4em] uppercase transition-opacity duration-1000 ${

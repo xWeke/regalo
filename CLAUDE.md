@@ -43,6 +43,10 @@ visual por el usuario). Ya NO se usa pin de ScrollTrigger: toda la web es una
   Lo usan `DepthStage` (cada `section`, strength 1) y `Lightbox` (envoltorio de foto+texto,
   strength 0.6 — nunca la figura, que la mueve el FLIP). Desactivado en táctil.
 
+- Dirección de scroll: al retroceder (`self.direction < 0`) se interpola (factor `back`
+  suavizado) hacia rangos más cortos (`BACK_FADE_*`, `BACK_ACTIVE_FROM`) para que lo que se
+  deja atrás se recoja antes; textos y fotos revierten a `timeScale(2)`.
+
 ### Reglas para no romper el 3D
 - El texto NO se escala con la perspectiva (Chrome lo rasteriza a tamaño limitado y se
   pixela): `DepthStage` mantiene cada `[data-dolly]` a z efectiva 0 (`z: -z`) y le fija

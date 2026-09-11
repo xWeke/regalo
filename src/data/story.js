@@ -18,16 +18,13 @@ export const chapters = [
   {
     id: 'capitulo-1',
     title: 'La dedicatoria',
-    content: 'Aquí irá la dedicatoria...',
+    content:
+      'Aquí irá la dedicatoria. Unas líneas escritas para ti, que cuenten lo que significa este día y todo lo que hemos vivido hasta llegar aquí. Un recuerdo, un deseo y un gracias, dichos con calma, para que puedas volver a leerlos siempre que quieras.',
     bg: '#12211f',
     fg: '#f0725a',
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
-    photos: [
-      { src: 'https://picsum.photos/seed/cena/1200/900', caption: 'Foto 1', top: '8%', left: '10%', width: '18vw', rotate: -4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/montana/1200/900', caption: 'Foto 2', top: '55%', left: '68%', width: '16vw', rotate: 3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/ciudad/1200/900', caption: 'Foto 3', top: '64%', left: '22%', width: '12vw', rotate: 5, depth: 0.2 },
-    ],
+    photos: [],
   },
   {
     id: 'capitulo-2',

@@ -47,8 +47,8 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
   useEffect(() => {
     const tl = tlRef.current
     if (!tl) return
-    if (phase >= 1) tl.play()
-    else tl.reverse()
+    if (phase >= 1) tl.timeScale(1).play()
+    else tl.timeScale(2).reverse()
   }, [phase])
 
   return (
