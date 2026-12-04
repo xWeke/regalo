@@ -9,7 +9,9 @@ export default function Chapter({ chapter, phase, onOpen }) {
 
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center text-center"
+      // pointer-events-none: la caja del contenedor está en z=0 y, si captara clicks,
+      // taparía a las fotos con profundidad negativa (las que quedan "detrás").
+      className="pointer-events-none relative flex h-full w-full items-center justify-center text-center"
       style={{ transformStyle: 'preserve-3d' }}
     >
       {chapter.photos?.length > 0 && (
@@ -23,14 +25,16 @@ export default function Chapter({ chapter, phase, onOpen }) {
         // así los saltos de línea del párrafo no cambian con el zoom.
         style={{ transformStyle: 'preserve-3d', width: 'max-content', flexShrink: 0 }}
       >
-        <RevealText
-          as="h2"
-          active={active}
-          className="font-display leading-[0.9] font-normal tracking-tight whitespace-nowrap"
-          style={{ fontSize: fitTitle(chapter.title, 'clamp(3rem, 7.5vw, 10rem)') }}
-        >
-          {chapter.title}
-        </RevealText>
+        {chapter.title && (
+          <RevealText
+            as="h2"
+            active={active}
+            className="font-display leading-[0.9] font-normal tracking-tight whitespace-nowrap"
+            style={{ fontSize: fitTitle(chapter.title, 'clamp(3rem, 7.5vw, 10rem)') }}
+          >
+            {chapter.title}
+          </RevealText>
+        )}
         {chapter.content && (
           <RevealText
             as="p"
@@ -43,7 +47,7 @@ export default function Chapter({ chapter, phase, onOpen }) {
             style={{
               fontSize: 'calc(clamp(1.1rem, 1.6vw, 1.7rem) * var(--zoom, 1))',
               width: 'calc(min(34 * clamp(1.1rem, 1.6vw, 1.7rem), 88vw) * var(--zoom, 1))',
-              marginTop: '1.2em',
+              marginTop: chapter.title ? '1.2em' : 0,
             }}
           >
             {chapter.content}

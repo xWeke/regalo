@@ -47,7 +47,13 @@ visual por el usuario). Ya NO se usa pin de ScrollTrigger: toda la web es una
   suavizado) hacia rangos más cortos (`BACK_FADE_*`, `BACK_ACTIVE_FROM`) para que lo que se
   deja atrás se recoja antes; textos y fotos revierten a `timeScale(2)`.
 
+- Rendimiento: floats de fotos pausados si la sección no se ve; tinte con `isolation:
+  isolate`; `autoAlpha` de secciones/capas solo se escribe cuando cambia.
+
 ### Reglas para no romper el 3D
+- Las `<section>` y los contenedores internos llevan `pointer-events: none` SIEMPRE (una
+  sección que ya pasó la cámara es una caja enorme delante de la actual). Solo las fotos
+  (`phase === 2`) y el botón de la portada reactivan `pointer-events: auto`.
 - El texto NO se escala con la perspectiva (Chrome lo rasteriza a tamaño limitado y se
   pixela): `DepthStage` mantiene cada `[data-dolly]` a z efectiva 0 (`z: -z`) y le fija
   `--zoom = P/(P-z)`; Hero/Chapter multiplican sus `font-size` por `var(--zoom)`. Los
@@ -66,7 +72,7 @@ visual por el usuario). Ya NO se usa pin de ScrollTrigger: toda la web es una
   [src/index.css](src/index.css); plugin `@tailwindcss/vite` en
   [vite.config.js](vite.config.js)
 - **Lenis** — smooth scroll con inercia ([useLenis.js](src/hooks/useLenis.js)),
-  integrado con GSAP ticker
+  integrado con GSAP ticker; usa `lerp: 0.075` (no `duration`) para fluidez continua
 - **GSAP + ScrollTrigger** — toda la animación de scroll
 - Google Fonts en [index.html](index.html): **Fraunces** (serif display,
   `--font-display`) y **Inter** (`--font-sans`)

@@ -7,6 +7,7 @@ export const DEPTH_UNIT = 380
 export default function PhotoCollage({ photos, phase, onOpen }) {
   const rootRef = useRef(null)
   const tlRef = useRef(null)
+  const floatsRef = useRef([])
 
   useEffect(() => {
     const root = rootRef.current
@@ -26,8 +27,10 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
         yoyo: true,
         repeat: -1,
         ease: 'sine.inOut',
+        paused: true,
       })
     })
+    floatsRef.current = floats
 
     const tl = gsap.timeline({ paused: true })
     tl.fromTo(
@@ -49,6 +52,8 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
     if (!tl) return
     if (phase >= 1) tl.timeScale(1).play()
     else tl.timeScale(2).reverse()
+    // El balanceo solo corre mientras la sección se ve (62 tweens permanentes pesaban).
+    floatsRef.current.forEach((f) => (phase >= 1 ? f.play() : f.pause()))
   }, [phase])
 
   return (
@@ -65,8 +70,9 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
           data-depth={photo.depth ?? 0}
           data-cursor="eye"
           onClick={(e) => onOpen?.(photo, e.currentTarget)}
-          className="group pointer-events-auto absolute border-0 p-0 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)]"
+          className="group absolute border-0 p-0 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)]"
           style={{
+            pointerEvents: phase === 2 ? 'auto' : 'none',
             top: photo.top,
             left: photo.left,
             width: photo.width,
@@ -75,7 +81,12 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
           }}
         >
           {photo.src ? (
-            <span className="relative block h-full w-full overflow-hidden">
+            <span
+              className="relative block h-full w-full overflow-hidden"
+              // isolation: el mix-blend del tinte se resuelve solo dentro de la foto,
+              // no contra toda la página (mucho más barato en GPU).
+              style={{ isolation: 'isolate' }}
+            >
               <img
                 src={photo.src}
                 alt={photo.caption ?? ''}

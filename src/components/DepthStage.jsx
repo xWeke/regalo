@@ -83,11 +83,13 @@ export default function DepthStage({ sections, ready, locked = false, onActiveCh
         dz: Number(node.dataset.depth || 0) * DEPTH_UNIT,
       })),
     ])
+    // autoAlpha solo se escribe cuando cambia (evita 24+ sets idénticos por frame).
     const written = new Map()
     const setNear = (node, value) => {
-      if (written.get(node) === value) return
-      written.set(node, value)
-      gsap.set(node, { autoAlpha: value })
+      const v = Math.round(value * 1000) / 1000
+      if (written.get(node) === v) return
+      written.set(node, v)
+      gsap.set(node, { autoAlpha: v })
     }
 
     // 0 = avanzando, 1 = retrocediendo; se suaviza para no provocar saltos de opacidad.
@@ -106,7 +108,7 @@ export default function DepthStage({ sections, ready, locked = false, onActiveCh
       let changed = false
       els.forEach((el, i) => {
         const z = sceneZ - i * SPACING
-        gsap.set(el, { autoAlpha: sectionOpacity(z, fadeStart, fadeEnd) })
+        setNear(el, sectionOpacity(z, fadeStart, fadeEnd))
         // Solo se escribe en el tramo cercano; fuera de él la opacidad la gobiernan
         // las animaciones de entrada (collage, título) y no hay que pisarla.
         const visible = z > FADE_IN_START && z < SECTION_END
@@ -172,10 +174,10 @@ export default function DepthStage({ sections, ready, locked = false, onActiveCh
                 className="absolute inset-0 flex items-center justify-center px-6"
                 // Sin will-change: con él Chrome congela el raster del texto a 1x y se
                 // pixela al crecer; sin él re-rasteriza a la escala actual y se ve nítido.
-                style={{
-                  transformStyle: 'preserve-3d',
-                  pointerEvents: phase === 2 ? 'auto' : 'none',
-                }}
+                // pointer-events none siempre: una sección que ya pasó la cámara es una
+                // caja enorme por delante de la actual y taparía sus fotos. La
+                // interactividad se activa en las propias fotos según la phase.
+                style={{ transformStyle: 'preserve-3d', pointerEvents: 'none' }}
               >
                 {section.render(phase, goTo, i)}
               </section>

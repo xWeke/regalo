@@ -10,7 +10,7 @@ export default function Hero({ phase, onNext, onOpen }) {
 
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center text-center"
+      className="pointer-events-none relative flex h-full w-full items-center justify-center text-center"
       style={{ transformStyle: 'preserve-3d' }}
     >
       {hero.photos?.length > 0 && (
@@ -46,7 +46,7 @@ export default function Hero({ phase, onNext, onOpen }) {
           onClick={onNext}
           data-cursor="grow"
           className={`group flex items-center gap-3 font-sans uppercase tracking-[0.3em] transition-opacity delay-700 duration-1000 hover:opacity-100 ${
-            active ? 'opacity-60' : 'opacity-0'
+            active ? 'pointer-events-auto opacity-60' : 'pointer-events-none opacity-0'
           }`}
           style={{ fontSize: 'calc(0.75rem * var(--zoom, 1))', marginTop: '5em' }}
         >

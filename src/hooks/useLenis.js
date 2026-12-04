@@ -13,10 +13,13 @@ export function getLenis() {
 
 export function useLenis() {
   useEffect(() => {
+    // lerp en vez de duration: interpolación continua hacia el objetivo en cada frame,
+    // más fluida y sin "escalones" entre golpes de rueda.
     const lenis = new Lenis({
-      duration: 1.4,
-      easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
+      lerp: 0.075,
+      wheelMultiplier: 0.9,
       smoothWheel: true,
+      syncTouch: true,
     })
     instance = lenis
 
