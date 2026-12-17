@@ -19,7 +19,7 @@ export const chapters = [
     id: 'capitulo-1',
     title: 'La dedicatoria',
     content:
-      'Aquí irá la dedicatoria. Unas líneas escritas para ti, que cuenten lo que significa este día y todo lo que hemos vivido hasta llegar aquí. Un recuerdo, un deseo y un gracias, dichos con calma, para que puedas volver a leerlos siempre que quieras.',
+      'Feliz cumpleaños, mi amor. Sabes que siempre me gusta regalarte algo hecho por mí, un detalle más personal, y este año he querido que fuera un paseo por todo lo que hemos vivido juntos: desde el día en que empezó todo hasta el día de hoy. Baja despacio y pulsa en cada foto para volver a vivir ese recuerdo conmigo.',
     bg: '#12211f',
     fg: '#f0725a',
     labelLeft: 'Una mirada atrás',
