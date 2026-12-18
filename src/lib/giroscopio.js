@@ -34,7 +34,9 @@ export function escucharInclinacion(onTilt) {
     if (!centro) centro = { x, y }
     centro.x += (x - centro.x) * DERIVA
     centro.y += (y - centro.y) * DERIVA
-    onTilt(limitar((x - centro.x) / RANGO), limitar((y - centro.y) / RANGO))
+    // Signo invertido respecto al ratón: al inclinar el móvil la escena acompaña el
+    // gesto (como mirar por una ventana); con el signo del ratón se sentía al revés.
+    onTilt(limitar((centro.x - x) / RANGO), limitar((centro.y - y) / RANGO))
   }
   // Al girar la pantalla, se recalibra desde la nueva postura.
   const onRotar = () => (centro = null)
