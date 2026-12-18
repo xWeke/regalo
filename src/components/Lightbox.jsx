@@ -45,6 +45,13 @@ export default function Lightbox({ photo, originEl, onClose }) {
       // Geometría en el espacio de la sección (sin transforms): el contenedor del
       // collage ocupa la pantalla entera, así que su centro es el centro de pantalla.
       const box = originEl.offsetParent
+      // En móvil las fotos de la derecha van ancladas con `right`: al crecer el ancho se
+      // expandían hacia la izquierda y el centrado de abajo (que supone crecer hacia la
+      // derecha) las sacaba de pantalla. Mientras está abierta, se ancla por la izquierda.
+      const cssLeft = originEl.style.left
+      const cssRight = originEl.style.right
+      originEl.style.left = `${originEl.offsetLeft}px`
+      originEl.style.right = 'auto'
       const w = originEl.offsetWidth
       const h = originEl.offsetHeight
       const targetW = Math.min(box.offsetWidth * MAX_W, (box.offsetHeight * MAX_H * w) / h)
@@ -75,6 +82,8 @@ export default function Lightbox({ photo, originEl, onClose }) {
           width: `${w}px`,
         },
         cssWidth: originEl.style.width,
+        cssLeft,
+        cssRight,
         othersZ: others.map((el) => gsap.getProperty(el, 'z')),
       }
 
@@ -117,6 +126,8 @@ export default function Lightbox({ photo, originEl, onClose }) {
       defaults: { ease: 'power2.inOut' },
       onComplete: () => {
         originEl.style.width = st.cssWidth // vuelve a ser relativo a la pantalla
+        originEl.style.left = st.cssLeft
+        originEl.style.right = st.cssRight
         // Vuelve la miniatura para liberar la grande de memoria.
         if (st.img && st.thumbSrc) st.img.src = st.thumbSrc
         onClose()
