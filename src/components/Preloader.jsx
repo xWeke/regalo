@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { musica } from '../lib/musica'
+import { pedirPermisoGiroscopio } from '../lib/giroscopio'
 
 export default function Preloader({ onDone }) {
   const [count, setCount] = useState(0)
@@ -35,7 +36,9 @@ export default function Preloader({ onDone }) {
   }, [ready])
 
   const start = () => {
-    musica.arrancar() // dentro del click: si no, el móvil no deja sonar
+    // Ambos dentro del click: fuera de un toque el iPhone no deja sonar ni pedir el giroscopio.
+    musica.arrancar()
+    pedirPermisoGiroscopio()
     gsap.to(curtainRef.current, {
       yPercent: -100,
       duration: 1.1,
