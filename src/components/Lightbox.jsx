@@ -53,6 +53,10 @@ export default function Lightbox({ photo, originEl, onClose }) {
       originEl.style.left = `${originEl.offsetLeft}px`
       originEl.style.right = 'auto'
       const w = originEl.offsetWidth
+      // El ancho es un min(vw, vh) que GSAP no sabe leer: tomaba el primer valor (38vw en
+      // móvil) como punto de partida y la foto daba un salto de tamaño antes de volar.
+      const cssWidth = originEl.style.width
+      originEl.style.width = `${w}px`
       const h = originEl.offsetHeight
       const targetW = Math.min(box.offsetWidth * MAX_W, (box.offsetHeight * MAX_H * w) / h)
       const targetH = (targetW * h) / w
@@ -81,7 +85,7 @@ export default function Lightbox({ photo, originEl, onClose }) {
           // En px: el ancho original puede ser un min(vw, vh) que GSAP no sabe interpolar.
           width: `${w}px`,
         },
-        cssWidth: originEl.style.width,
+        cssWidth,
         cssLeft,
         cssRight,
         othersZ: others.map((el) => gsap.getProperty(el, 'z')),
