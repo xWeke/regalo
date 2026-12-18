@@ -41,12 +41,12 @@ export default function Chapter({ chapter, phase, onOpen }) {
             active={active}
             delay={0.35}
             className="font-display italic leading-relaxed opacity-85"
-            // El ancho se fija a zoom 1 (34 em o el 88 % de la pantalla, lo menor) y
+            // El ancho se fija a zoom 1 (34 em o el 78 % de la pantalla, lo menor) y
             // se multiplica por el zoom, igual que el tamaño de letra: las líneas
             // parten siempre por el mismo sitio.
             style={{
               fontSize: 'calc(clamp(1.1rem, 1.6vw, 1.7rem) * var(--zoom, 1))',
-              width: 'calc(min(34 * clamp(1.1rem, 1.6vw, 1.7rem), 88vw) * var(--zoom, 1))',
+              width: 'calc(min(34 * clamp(1.1rem, 1.6vw, 1.7rem), 78vw) * var(--zoom, 1))',
               marginTop: chapter.title ? '1.2em' : 0,
             }}
           >

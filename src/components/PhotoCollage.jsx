@@ -5,10 +5,34 @@ import { gsap } from 'gsap'
 export const DEPTH_UNIT = 380
 
 // Alto máximo de una foto (en vh, antes de la perspectiva) y ratio '3 / 4' → 0.75.
-const MAX_ALTO_VH = 22
+const MAX_ALTO_VH = 27
 const ratioNum = (ratio = '4 / 3') => {
   const [a, b] = String(ratio).split('/').map(Number)
   return b ? a / b : a
+}
+
+// ---- Escritorio ----
+// El texto aparece (y se lee) cuando la sección aún está a media distancia, a ~70-85 % de
+// escala: con las posiciones de story.js tal cual, las fotos se veían pequeñas y
+// apiñadas en el centro. Por eso en escritorio crecen (CRECE) y se separan un poco
+// del centro (SEPARA); al seguir avanzando, las más cercanas salen por los bordes
+// como en un túnel.
+// Las posiciones se separan poco (si no, de cerca se salían por los bordes) y el
+// tamaño crece más; cada foto crece desde su propio centro.
+const SEPARA = 1.1
+const CRECE = 1.35
+function colocacionEscritorio(photo) {
+  const r = ratioNum(photo.ratio)
+  // Ancho base: en vw, limitado por la altura de pantalla (en pantallas anchas y bajas
+  // las verticales llegaban al título). `alto` (vh) sube ese tope en diapositivas sin texto.
+  const w0 = `min(${photo.width}, ${photo.alto ?? MAX_ALTO_VH}vh * ${r})`
+  const k = (CRECE - SEPARA) / 2
+  const pos = (pct) => 50 + (parseFloat(pct) - 50) * SEPARA
+  return {
+    top: `calc(${pos(photo.top)}% - ${w0} / ${r} * ${k})`,
+    left: `calc(${pos(photo.left)}% - ${w0} * ${k})`,
+    width: `calc(${w0} * ${CRECE})`,
+  }
 }
 
 // Solo las fotos propias (.webp en /fotos/) tienen miniatura.
@@ -126,13 +150,7 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
             pointerEvents: phase === 2 ? 'auto' : 'none',
             ...(movil
               ? colocacionMovil(photo)
-              : {
-                  top: photo.top,
-                  left: photo.left,
-                  // El ancho viene en vw, pero también se limita por la altura de pantalla: en
-                  // pantallas anchas y bajas las fotos verticales llegaban hasta el título.
-                  width: `min(${photo.width}, calc(${MAX_ALTO_VH}vh * ${ratioNum(photo.ratio)}))`,
-                }),
+              : colocacionEscritorio(photo)),
             aspectRatio: photo.ratio ?? '4 / 3',
             backfaceVisibility: 'hidden',
           }}
