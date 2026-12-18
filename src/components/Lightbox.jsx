@@ -30,6 +30,17 @@ export default function Lightbox({ photo, originEl, onClose }) {
       )
       const img = originEl.querySelector('img')
       const tint = originEl.querySelector('[data-tint]')
+      // La miniatura se cambia por la foto grande mientras está abierta (se ve la
+      // miniatura hasta que la grande termina de cargar; luego se cambia sin salto).
+      const thumbSrc = img?.getAttribute('src')
+      const fullSrc = img?.dataset.full
+      if (img && fullSrc && fullSrc !== thumbSrc) {
+        const pre = new Image()
+        pre.onload = () => {
+          if (!closingRef.current) img.src = fullSrc
+        }
+        pre.src = fullSrc
+      }
 
       // Geometría en el espacio de la sección (sin transforms): el contenedor del
       // collage ocupa la pantalla entera, así que su centro es el centro de pantalla.
@@ -53,6 +64,7 @@ export default function Lightbox({ photo, originEl, onClose }) {
       stateRef.current = {
         others,
         img,
+        thumbSrc,
         tint,
         photo: {
           x: gsap.getProperty(originEl, 'x'),
@@ -105,6 +117,8 @@ export default function Lightbox({ photo, originEl, onClose }) {
       defaults: { ease: 'power2.inOut' },
       onComplete: () => {
         originEl.style.width = st.cssWidth // vuelve a ser relativo a la pantalla
+        // Vuelve la miniatura para liberar la grande de memoria.
+        if (st.img && st.thumbSrc) st.img.src = st.thumbSrc
         onClose()
       },
     })

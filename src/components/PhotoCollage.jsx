@@ -11,6 +11,9 @@ const ratioNum = (ratio = '4 / 3') => {
   return b ? a / b : a
 }
 
+// Solo las fotos propias (.webp en /fotos/) tienen miniatura.
+const miniatura = (src) => (/\/fotos\/.+\.webp$/.test(src) ? src.replace(/\.webp$/, '-p.webp') : src)
+
 export default function PhotoCollage({ photos, phase, onOpen }) {
   const rootRef = useRef(null)
   const tlRef = useRef(null)
@@ -97,7 +100,12 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
               style={{ isolation: 'isolate' }}
             >
               <img
-                src={photo.src}
+                // Miniatura (capNN/n-p.webp, 600 px de alto): con las 58 fotos a 1600 px
+                // cargadas a la vez en la escena 3D, Safari en iPhone se quedaba sin memoria
+                // gráfica y dejaba de pintarlas. La grande la pone Lightbox al abrir.
+                src={miniatura(photo.src)}
+                data-full={photo.src}
+                decoding="async"
                 alt={photo.caption ?? ''}
                 className="h-full w-full object-cover grayscale transition-[filter] duration-700 group-hover:grayscale-0"
               />
