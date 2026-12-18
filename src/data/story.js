@@ -311,7 +311,7 @@ export const chapters = [
   },
   {
     id: 'capitulo-22',
-    title: 'Origueria...',
+    title: 'Ortigueira...',
     content:
       'Sé que no ha sido tu viaje favorito, pero me alegro de haberlo vivido contigo.',
     bg: '#b7c4a7',
