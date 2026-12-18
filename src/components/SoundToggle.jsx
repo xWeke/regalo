@@ -14,8 +14,8 @@ export default function SoundToggle() {
       data-cursor="grow"
       aria-label={on ? 'Silenciar música' : 'Activar música'}
       // En móvil no cabe en el centro (choca con «Volver al inicio»): solo las barritas,
-      // al lado de «Para ti».
-      className="pointer-events-auto absolute left-[6.5rem] top-8 flex h-7 items-center gap-3 px-1 font-sans text-[0.65rem] tracking-[0.3em] uppercase transition-opacity hover:opacity-70 sm:left-1/2 sm:h-auto sm:-translate-x-1/2"
+      // al lado de «Para Andrea».
+      className="pointer-events-auto absolute left-[8.75rem] top-8 flex h-7 items-center gap-3 px-1 font-sans text-[0.65rem] tracking-[0.3em] uppercase transition-opacity hover:opacity-70 sm:left-1/2 sm:h-auto sm:-translate-x-1/2"
     >
       <span className="flex h-3 items-end gap-[2px]" aria-hidden>
         {[0, 1, 2, 3].map((i) => (

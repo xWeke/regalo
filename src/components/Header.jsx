@@ -1,6 +1,6 @@
 import SoundToggle from './SoundToggle'
 
-export default function Header({ mark = 'Para ti', backVisible = false, onBack }) {
+export default function Header({ mark = 'Para Andrea', backVisible = false, onBack }) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-start justify-between px-6 py-8 sm:px-10">
       <span className="pointer-events-auto font-display text-lg tracking-tight">{mark}</span>

@@ -8,7 +8,7 @@ const FOTOS = `${import.meta.env.BASE_URL}fotos/`
 
 export const hero = {
   id: 'portada',
-  kicker: 'Para ti',
+  kicker: 'Para Andrea',
   title: 'Muchas felicidades',
   subtitle: 'Baja para empezar',
   bg: '#3f7566',
@@ -81,9 +81,9 @@ export const chapters = [
     id: 'capitulo-7',
     title: 'Las primeras fiestas',
     content:
-      'Subtítulo o frase corta de este capítulo',
-    bg: '#f1e9dc',
-    fg: '#2b2b2b',
+      'Amor a la parranda',
+    bg: '#274c4a',
+    fg: '#f2c14e',
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
@@ -216,7 +216,7 @@ export const chapters = [
     id: 'capitulo-17',
     title: 'Nuestro nuevo hogar',
     content:
-      'Subtítulo o frase corta de este capítulo',
+      'No puede ser que no tengamos ni una foto juntos en casa...',
     bg: '#1d2a44',
     fg: '#f0725a',
     labelLeft: 'Una mirada atrás',
@@ -276,7 +276,7 @@ export const chapters = [
     id: 'capitulo-21',
     title: 'Nuestra primera boda',
     content:
-      'Subtítulo o frase corta de este capítulo',
+      '¿Para cuándo la nuestra?',
     bg: '#1b1b1f',
     fg: '#e6e2d6',
     labelLeft: 'Una mirada atrás',
