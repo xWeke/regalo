@@ -36,26 +36,34 @@ export function useSplitReveal(ref, { active = false, stagger = 0.03, delay = 0 
     // Fija los saltos de línea: las palabras que han caído en la misma línea se
     // agrupan en un bloque nowrap. Así el reparto no cambia al escalar el texto
     // (con spans sueltos, el redondeo a píxel hacía saltar palabras entre líneas).
-    const lines = []
-    Array.from(el.childNodes).forEach((node) => {
-      if (node.nodeType === Node.TEXT_NODE) {
-        if (lines.length) lines[lines.length - 1].nodes.push(node)
-        return
-      }
-      const top = node.offsetTop
-      const last = lines[lines.length - 1]
-      if (last && Math.abs(last.top - top) < 1) last.nodes.push(node)
-      else lines.push({ top, nodes: [node] })
-    })
-    if (lines.length > 1) {
-      lines.forEach((line) => {
-        const row = document.createElement('span')
-        row.style.display = 'block'
-        row.style.whiteSpace = 'nowrap'
-        line.nodes.forEach((node) => row.appendChild(node))
-        el.appendChild(row)
+    // Se mide cuando ya ha cargado la tipografía: medido con la de reserva (más
+    // estrecha), al llegar Fraunces las líneas no cabían y se salían de la pantalla.
+    let cancelado = false
+    const fijarLineas = () => {
+      if (cancelado) return
+      const lines = []
+      Array.from(el.childNodes).forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          if (lines.length) lines[lines.length - 1].nodes.push(node)
+          return
+        }
+        const top = node.offsetTop
+        const last = lines[lines.length - 1]
+        if (last && Math.abs(last.top - top) < 1) last.nodes.push(node)
+        else lines.push({ top, nodes: [node] })
       })
+      if (lines.length > 1) {
+        lines.forEach((line) => {
+          const row = document.createElement('span')
+          row.style.display = 'block'
+          row.style.whiteSpace = 'nowrap'
+          line.nodes.forEach((node) => row.appendChild(node))
+          el.appendChild(row)
+        })
+      }
     }
+    if (document.fonts?.ready) document.fonts.ready.then(fijarLineas)
+    else fijarLineas()
 
     const tl = gsap.timeline({ paused: true })
     tl.fromTo(
@@ -67,6 +75,7 @@ export function useSplitReveal(ref, { active = false, stagger = 0.03, delay = 0 
     tlRef.current = tl
 
     return () => {
+      cancelado = true
       tl.kill()
       tlRef.current = null
       el.innerHTML = original

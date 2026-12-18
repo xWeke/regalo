@@ -57,7 +57,7 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: `${FOTOS}cap04/1.webp`, caption: '', top: '7%', left: '9%', width: '11vw', ratio: '3 / 4', rotate: -4, depth: 0.4 },
+      { src: `${FOTOS}cap04/1.webp`, caption: '', top: '62%', left: '12%', width: '11vw', ratio: '3 / 4', rotate: -4, depth: 0.4 },
       { src: `${FOTOS}cap04/2.webp`, caption: '', top: '67%', left: '76%', width: '14vw', ratio: '3 / 4', rotate: 4, depth: -0.5 },
     ],
   },
@@ -71,7 +71,7 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: `${FOTOS}cap06/1.webp`, caption: '', top: '7%', left: '9%', width: '11vw', ratio: '3 / 4', rotate: -5, depth: 0.4 },
+      { src: `${FOTOS}cap06/1.webp`, caption: '', top: '15%', left: '15%', width: '11vw', ratio: '3 / 4', rotate: -5, depth: 0.4 },
       { src: `${FOTOS}cap06/2.webp`, caption: '', top: '9%', left: '77%', width: '12vw', ratio: '3 / 4', rotate: 4, depth: -0.5 },
       { src: `${FOTOS}cap06/3.webp`, caption: '', top: '63%', left: '12%', width: '12vw', ratio: '3 / 4', rotate: 3, depth: -0.8 },
       { src: `${FOTOS}cap06/4.webp`, caption: '', top: '67%', left: '76%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: 0.4 },

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 
 // Separación en Z entre la foto más lejana (depth -1) y la más cercana (depth 1).
@@ -14,10 +14,51 @@ const ratioNum = (ratio = '4 / 3') => {
 // Solo las fotos propias (.webp en /fotos/) tienen miniatura.
 const miniatura = (src) => (/\/fotos\/.+\.webp$/.test(src) ? src.replace(/\.webp$/, '-p.webp') : src)
 
+// ---- Móvil en vertical ----
+// Las posiciones de story.js están pensadas para escritorio: en un móvil las fotos
+// salían diminutas (11vw ≈ 45 px) y en las esquinas. En vertical se reparten en una
+// franja encima del texto y otra debajo, más grandes y con menos profundidad (una foto
+// muy cercana a la cámara crece hacia fuera y se cortaba por los bordes).
+const MOVIL_QUERY = '(orientation: portrait) and (max-width: 820px)'
+const MOVIL_ALTO_VH = 17
+const MOVIL_PROFUNDIDAD = 0.35
+
+function colocacionMovil(photo) {
+  const top = parseFloat(photo.top)
+  const left = parseFloat(photo.left)
+  const w = parseFloat(photo.width)
+  const arriba = top < 45
+  const izquierda = left + w / 2 < 50
+  // Arriba: entre el 11 y el 20 % · abajo: entre el 60 y el 68 % (el texto queda en medio).
+  const t = arriba ? 11 + Math.max(0, top - 7) * 0.6 : 60 + Math.max(0, top - 56) * 0.7
+  // Separación al borde: conserva un poco la variedad de las posiciones originales.
+  const borde = izquierda ? 5 + Math.max(0, left - 7) * 0.5 : 5 + Math.max(0, 100 - left - w - 8) * 0.5
+  return {
+    top: `${t}%`,
+    left: izquierda ? `${borde}%` : 'auto',
+    right: izquierda ? 'auto' : `${borde}%`,
+    width: `min(38vw, calc(${MOVIL_ALTO_VH}vh * ${ratioNum(photo.ratio)}))`,
+  }
+}
+
+const profundidad = (photo, movil) => (photo.depth ?? 0) * (movil ? MOVIL_PROFUNDIDAD : 1)
+
+function useEsMovil() {
+  const [movil, setMovil] = useState(() => window.matchMedia(MOVIL_QUERY).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(MOVIL_QUERY)
+    const onChange = () => setMovil(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return movil
+}
+
 export default function PhotoCollage({ photos, phase, onOpen }) {
   const rootRef = useRef(null)
   const tlRef = useRef(null)
   const floatsRef = useRef([])
+  const movil = useEsMovil()
 
   useEffect(() => {
     const root = rootRef.current
@@ -27,7 +68,7 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
     const floats = items.map((el, i) => {
       const photo = photos[i]
       gsap.set(el, {
-        z: (photo.depth ?? 0) * DEPTH_UNIT,
+        z: profundidad(photo, movil) * DEPTH_UNIT,
         rotation: photo.rotate ?? 0,
         transformStyle: 'preserve-3d',
       })
@@ -55,7 +96,7 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
       floats.forEach((f) => f.kill())
       tlRef.current = null
     }
-  }, [photos])
+  }, [photos, movil])
 
   useEffect(() => {
     const tl = tlRef.current
@@ -77,17 +118,21 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
           key={i}
           type="button"
           data-photo
-          data-depth={photo.depth ?? 0}
+          data-depth={profundidad(photo, movil)}
           data-cursor="eye"
           onClick={(e) => onOpen?.(photo, e.currentTarget)}
           className="group absolute border-0 p-0 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)]"
           style={{
             pointerEvents: phase === 2 ? 'auto' : 'none',
-            top: photo.top,
-            left: photo.left,
-            // El ancho viene en vw, pero también se limita por la altura de pantalla: en
-            // pantallas anchas y bajas las fotos verticales llegaban hasta el título.
-            width: `min(${photo.width}, calc(${MAX_ALTO_VH}vh * ${ratioNum(photo.ratio)}))`,
+            ...(movil
+              ? colocacionMovil(photo)
+              : {
+                  top: photo.top,
+                  left: photo.left,
+                  // El ancho viene en vw, pero también se limita por la altura de pantalla: en
+                  // pantallas anchas y bajas las fotos verticales llegaban hasta el título.
+                  width: `min(${photo.width}, calc(${MAX_ALTO_VH}vh * ${ratioNum(photo.ratio)}))`,
+                }),
             aspectRatio: photo.ratio ?? '4 / 3',
             backfaceVisibility: 'hidden',
           }}
