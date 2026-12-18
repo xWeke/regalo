@@ -41,3 +41,13 @@ body {
     cursor: auto;
   }
 }
+
+/* Barritas del botón de sonido */
+@keyframes ecualizador {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

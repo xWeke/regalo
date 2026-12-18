@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { musica } from '../lib/musica'
 
 export default function Preloader({ onDone }) {
   const [count, setCount] = useState(0)
@@ -9,6 +10,7 @@ export default function Preloader({ onDone }) {
   const ctaRef = useRef(null)
 
   useEffect(() => {
+    musica.precargar()
     const obj = { value: 0 }
     const tween = gsap.to(obj, {
       value: 100,
@@ -33,6 +35,7 @@ export default function Preloader({ onDone }) {
   }, [ready])
 
   const start = () => {
+    musica.arrancar() // dentro del click: si no, el móvil no deja sonar
     gsap.to(curtainRef.current, {
       yPercent: -100,
       duration: 1.1,

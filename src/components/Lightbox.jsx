@@ -59,8 +59,10 @@ export default function Lightbox({ photo, originEl, onClose }) {
           y: gsap.getProperty(originEl, 'y'),
           z: gsap.getProperty(originEl, 'z'),
           rotation: gsap.getProperty(originEl, 'rotation'),
-          width: originEl.style.width,
+          // En px: el ancho original puede ser un min(vw, vh) que GSAP no sabe interpolar.
+          width: `${w}px`,
         },
+        cssWidth: originEl.style.width,
         othersZ: others.map((el) => gsap.getProperty(el, 'z')),
       }
 
@@ -99,7 +101,13 @@ export default function Lightbox({ photo, originEl, onClose }) {
     closingRef.current = true
     tl.kill()
 
-    const out = gsap.timeline({ defaults: { ease: 'power2.inOut' }, onComplete: onClose })
+    const out = gsap.timeline({
+      defaults: { ease: 'power2.inOut' },
+      onComplete: () => {
+        originEl.style.width = st.cssWidth // vuelve a ser relativo a la pantalla
+        onClose()
+      },
+    })
     out.to(textRef.current, { opacity: 0, y: 8, duration: 0.3, ease: 'power1.in' }, 0)
     out.to(originEl, { ...st.photo, duration: RETURN }, 0)
     if (st.tint) out.to(st.tint, { opacity: 0.85, duration: RETURN * 0.5 }, RETURN * 0.35)

@@ -53,6 +53,23 @@ export default function Chapter({ chapter, phase, onOpen }) {
             {chapter.content}
           </RevealText>
         )}
+        {chapter.text && (
+          // Frase sobre las fotos de este capítulo, en la misma diapositiva (si fuera en
+          // una propia parecería de la siguiente). Va después del subtítulo, sin cursiva.
+          <RevealText
+            as="p"
+            active={active}
+            delay={0.7}
+            className="font-display leading-relaxed opacity-90"
+            style={{
+              fontSize: 'calc(clamp(1rem, 1.35vw, 1.45rem) * var(--zoom, 1))',
+              width: 'calc(min(30 * clamp(1rem, 1.35vw, 1.45rem), 84vw) * var(--zoom, 1))',
+              marginTop: chapter.title || chapter.content ? '1.6em' : 0,
+            }}
+          >
+            {chapter.text}
+          </RevealText>
+        )}
       </div>
     </div>
   )

@@ -2,6 +2,10 @@
 // caption es el texto grande al abrir la foto; description (opcional) el párrafo debajo.
 // top/left/width posicionan la tarjeta dentro de la pantalla; rotate en grados;
 // depth entre -1 (al fondo, casi quieta) y 1 (muy cerca de la cámara, pasa rápido).
+// Fotos reales: public/fotos/capNN/*.webp (optimizadas, lado largo 1600 px). Con BASE_URL
+// funcionan igual en dev (/) y en GitHub Pages (/regalo/).
+const FOTOS = `${import.meta.env.BASE_URL}fotos/`
+
 export const hero = {
   id: 'portada',
   kicker: 'Para ti',
@@ -17,9 +21,9 @@ export const hero = {
 export const chapters = [
   {
     id: 'capitulo-1',
-    title: 'La dedicatoria',
+    title: 'Feliz cumpleaños mi amor',
     content:
-      'Feliz cumpleaños, mi amor. Sabes que siempre me gusta regalarte algo hecho por mí, un detalle más personal, y este año he querido que fuera un paseo por todo lo que hemos vivido juntos: desde el día en que empezó todo hasta el día de hoy. Baja despacio y pulsa en cada foto para volver a vivir ese recuerdo conmigo.',
+      'Sabes que siempre me gusta regalarte algo hecho por mí, un detalle más personal, y este año he querido que fuera un paseo por todo lo que hemos vivido juntos: desde el día en que empezó todo hasta el día de hoy. Baja despacio y pulsa en cada foto para volver a vivir ese recuerdo conmigo.',
     bg: '#12211f',
     fg: '#f0725a',
     labelLeft: 'Una mirada atrás',
@@ -30,67 +34,47 @@ export const chapters = [
     id: 'capitulo-2',
     title: 'Donde empezó todo',
     content:
-      'Subtítulo o frase corta de este capítulo',
+      'Uno de los mejores viajes de mi vida, en el que me di cuenta de que te quería de verdad.',
+    text: 'Y desde entonces, aquí seguimos.',
     bg: '#e8dccb',
     fg: '#1d2a44',
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto1/1200/900', caption: 'Foto 1', top: '8%', left: '10%', width: '18vw', rotate: -4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto2/1200/900', caption: 'Foto 2', top: '56%', left: '68%', width: '16vw', rotate: 3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto3/1200/900', caption: 'Foto 3', top: '64%', left: '22%', width: '12vw', rotate: 5, depth: 0.2 },
+      { src: `${FOTOS}cap02/1.webp`, caption: '', top: '15%', left: '16%', width: '12vw', ratio: '3 / 4', rotate: -4, depth: 0.7 },
+      { src: `${FOTOS}cap02/2.webp`, caption: '', top: '66%', left: '76%', width: '13vw', ratio: '3 / 4', rotate: 3, depth: -0.6 },
+      { src: `${FOTOS}cap02/3.webp`, caption: '', top: '62%', left: '12%', width: '10vw', ratio: '9 / 16', rotate: 5, depth: 0.2 },
     ],
-  },
-  {
-    id: 'capitulo-3',
-    title: '',
-    content:
-      'Aquí irá un texto más largo. Puede ser una anécdota, una lista de pequeñas cosas o lo que te apetezca contar en este punto de la historia. Se ajusta solo al ancho y crece con el zoom como el resto, así que escribe lo que necesites sin pensar en el espacio.',
-    bg: '#2f3e46',
-    fg: '#f1e4c3',
-    labelLeft: 'Una mirada atrás',
-    labelRight: 'Un momento para recordar',
-    photos: [],
   },
   {
     id: 'capitulo-4',
     title: 'Me enseñaste tu lugar favorito',
     content:
-      'Subtítulo o frase corta de este capítulo',
+      'Atienza',
+    text: 'No sé si lo sabes, pero que me enseñaras tu pueblo fue muy importante para mí. Conocer tu sitio favorito fue conocerte un poco más.',
     bg: '#4a2c3a',
     fg: '#f3cdb8',
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto4/1200/900', caption: 'Foto 4', top: '10%', left: '12%', width: '18vw', rotate: -4, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto5/1200/900', caption: 'Foto 5', top: '58%', left: '66%', width: '16vw', rotate: 4, depth: -0.5 },
+      { src: `${FOTOS}cap04/1.webp`, caption: '', top: '7%', left: '9%', width: '11vw', ratio: '3 / 4', rotate: -4, depth: 0.4 },
+      { src: `${FOTOS}cap04/2.webp`, caption: '', top: '67%', left: '76%', width: '14vw', ratio: '3 / 4', rotate: 4, depth: -0.5 },
     ],
-  },
-  {
-    id: 'capitulo-5',
-    title: '',
-    content:
-      'Aquí irá un texto más largo. Puede ser una anécdota, una lista de pequeñas cosas o lo que te apetezca contar en este punto de la historia. Se ajusta solo al ancho y crece con el zoom como el resto, así que escribe lo que necesites sin pensar en el espacio.',
-    bg: '#1d2a44',
-    fg: '#f0725a',
-    labelLeft: 'Una mirada atrás',
-    labelRight: 'Un momento para recordar',
-    photos: [],
   },
   {
     id: 'capitulo-6',
     title: 'Nuestro primer viaje',
     content:
-      'Subtítulo o frase corta de este capítulo',
+      'Cantabria',
     bg: '#6b4f2a',
     fg: '#f7e7c6',
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto6/1200/900', caption: 'Foto 6', top: '8%', left: '8%', width: '19vw', rotate: -5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto7/1200/900', caption: 'Foto 7', top: '12%', left: '70%', width: '15vw', rotate: 4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto8/1200/900', caption: 'Foto 8', top: '60%', left: '18%', width: '14vw', rotate: 3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto9/1200/900', caption: 'Foto 9', top: '56%', left: '64%', width: '18vw', rotate: -3, depth: 0.9 },
+      { src: `${FOTOS}cap06/1.webp`, caption: '', top: '7%', left: '9%', width: '11vw', ratio: '3 / 4', rotate: -5, depth: 0.4 },
+      { src: `${FOTOS}cap06/2.webp`, caption: '', top: '9%', left: '77%', width: '12vw', ratio: '3 / 4', rotate: 4, depth: -0.5 },
+      { src: `${FOTOS}cap06/3.webp`, caption: '', top: '63%', left: '12%', width: '12vw', ratio: '3 / 4', rotate: 3, depth: -0.8 },
+      { src: `${FOTOS}cap06/4.webp`, caption: '', top: '67%', left: '76%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: 0.4 },
     ],
   },
   {
@@ -103,10 +87,10 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto10/1200/900', caption: 'Foto 10', top: '8%', left: '73%', width: '19vw', rotate: 5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto11/1200/900', caption: 'Foto 11', top: '12%', left: '15%', width: '15vw', rotate: -4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto12/1200/900', caption: 'Foto 12', top: '60%', left: '68%', width: '14vw', rotate: -3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto13/1200/900', caption: 'Foto 13', top: '56%', left: '18%', width: '18vw', rotate: 3, depth: 0.9 },
+      { src: `${FOTOS}cap07/1.webp`, caption: '', top: '10%', left: '72%', width: '11vw', ratio: '3 / 4', rotate: 5, depth: 0.4 },
+      { src: `${FOTOS}cap07/2.webp`, caption: '', top: '8%', left: '12%', width: '9vw', ratio: '9 / 16', rotate: -4, depth: -0.5 },
+      { src: `${FOTOS}cap07/3.webp`, caption: '', top: '64%', left: '76%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: -0.8 },
+      { src: `${FOTOS}cap07/4.webp`, caption: '', top: '58%', left: '13%', width: '9vw', ratio: '9 / 16', rotate: 3, depth: 0.4 },
     ],
   },
   {
@@ -130,10 +114,10 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto14/1200/900', caption: 'Foto 14', top: '8%', left: '73%', width: '19vw', rotate: 5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto15/1200/900', caption: 'Foto 15', top: '12%', left: '15%', width: '15vw', rotate: -4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto16/1200/900', caption: 'Foto 16', top: '60%', left: '68%', width: '14vw', rotate: -3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto17/1200/900', caption: 'Foto 17', top: '56%', left: '18%', width: '18vw', rotate: 3, depth: 0.9 },
+      { src: `${FOTOS}cap09/1.webp`, caption: '', top: '15%', left: '17%', width: '11vw', ratio: '3 / 4', rotate: -4, depth: 0.4 },
+      { src: `${FOTOS}cap09/2.webp`, caption: '', top: '9%', left: '77%', width: '12vw', ratio: '3 / 4', rotate: 5, depth: -0.5 },
+      { src: `${FOTOS}cap09/3.webp`, caption: '', top: '63%', left: '12%', width: '12vw', ratio: '3 / 4', rotate: 3, depth: -0.8 },
+      { src: `${FOTOS}cap09/4.webp`, caption: '', top: '67%', left: '76%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: 0.4 },
     ],
   },
   {
@@ -146,26 +130,10 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto18/1200/900', caption: 'Foto 18', top: '8%', left: '8%', width: '19vw', rotate: -5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto19/1200/900', caption: 'Foto 19', top: '12%', left: '70%', width: '15vw', rotate: 4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto20/1200/900', caption: 'Foto 20', top: '60%', left: '18%', width: '14vw', rotate: 3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto21/1200/900', caption: 'Foto 21', top: '56%', left: '64%', width: '18vw', rotate: -3, depth: 0.9 },
-    ],
-  },
-  {
-    id: 'capitulo-11',
-    title: 'Y más todavía',
-    content:
-      'Subtítulo o frase corta de este capítulo',
-    bg: '#d9c8b4',
-    fg: '#3a2e2a',
-    labelLeft: 'Una mirada atrás',
-    labelRight: 'Un momento para recordar',
-    photos: [
-      { src: 'https://picsum.photos/seed/foto22/1200/900', caption: 'Foto 22', top: '8%', left: '73%', width: '19vw', rotate: 5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto23/1200/900', caption: 'Foto 23', top: '12%', left: '15%', width: '15vw', rotate: -4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto24/1200/900', caption: 'Foto 24', top: '60%', left: '68%', width: '14vw', rotate: -3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto25/1200/900', caption: 'Foto 25', top: '56%', left: '18%', width: '18vw', rotate: 3, depth: 0.9 },
+      { src: `${FOTOS}cap10/1.webp`, caption: '', top: '10%', left: '72%', width: '11vw', ratio: '3 / 4', rotate: 5, depth: 0.4 },
+      { src: `${FOTOS}cap10/2.webp`, caption: '', top: '8%', left: '12%', width: '9vw', ratio: '9 / 16', rotate: -4, depth: -0.5 },
+      { src: `${FOTOS}cap10/3.webp`, caption: '', top: '64%', left: '76%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: -0.8 },
+      { src: `${FOTOS}cap10/4.webp`, caption: '', top: '58%', left: '13%', width: '9vw', ratio: '9 / 16', rotate: 3, depth: 0.4 },
     ],
   },
   {
@@ -178,9 +146,9 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto26/1200/900', caption: 'Foto 26', top: '8%', left: '10%', width: '18vw', rotate: -4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto27/1200/900', caption: 'Foto 27', top: '56%', left: '68%', width: '16vw', rotate: 3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto28/1200/900', caption: 'Foto 28', top: '64%', left: '22%', width: '12vw', rotate: 5, depth: 0.2 },
+      { src: `${FOTOS}cap12/1.webp`, caption: '', top: '19%', left: '20%', width: '12vw', ratio: '3 / 4', rotate: -4, depth: 0.7 },
+      { src: `${FOTOS}cap12/2.webp`, caption: '', top: '66%', left: '76%', width: '13vw', ratio: '3 / 4', rotate: 3, depth: -0.6 },
+      { src: `${FOTOS}cap12/3.webp`, caption: '', top: '62%', left: '12%', width: '11vw', ratio: '3 / 4', rotate: 5, depth: 0.2 },
     ],
   },
   {
@@ -193,9 +161,9 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto29/1200/900', caption: 'Foto 29', top: '8%', left: '72%', width: '18vw', rotate: 4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto30/1200/900', caption: 'Foto 30', top: '56%', left: '16%', width: '16vw', rotate: -3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto31/1200/900', caption: 'Foto 31', top: '64%', left: '66%', width: '12vw', rotate: -5, depth: 0.2 },
+      { src: `${FOTOS}cap13/1.webp`, caption: '', top: '19%', left: '70%', width: '12vw', ratio: '3 / 4', rotate: 4, depth: 0.7 },
+      { src: `${FOTOS}cap13/2.webp`, caption: '', top: '66%', left: '12%', width: '13vw', ratio: '3 / 4', rotate: -3, depth: -0.6 },
+      { src: `${FOTOS}cap13/3.webp`, caption: '', top: '62%', left: '77%', width: '11vw', ratio: '3 / 4', rotate: -5, depth: 0.2 },
     ],
   },
   {
@@ -208,10 +176,10 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto32/1200/900', caption: 'Foto 32', top: '8%', left: '8%', width: '19vw', rotate: -5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto33/1200/900', caption: 'Foto 33', top: '12%', left: '70%', width: '15vw', rotate: 4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto34/1200/900', caption: 'Foto 34', top: '60%', left: '18%', width: '14vw', rotate: 3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto35/1200/900', caption: 'Foto 35', top: '56%', left: '64%', width: '18vw', rotate: -3, depth: 0.9 },
+      { src: `${FOTOS}cap14/1.webp`, caption: '', top: '15%', left: '17%', width: '11vw', ratio: '3 / 4', rotate: -4, depth: 0.4 },
+      { src: `${FOTOS}cap14/2.webp`, caption: '', top: '9%', left: '77%', width: '12vw', ratio: '3 / 4', rotate: 5, depth: -0.5 },
+      { src: `${FOTOS}cap14/3.webp`, caption: '', top: '63%', left: '12%', width: '12vw', ratio: '3 / 4', rotate: 3, depth: -0.8 },
+      { src: `${FOTOS}cap14/4.webp`, caption: '', top: '67%', left: '76%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: 0.4 },
     ],
   },
   {
@@ -224,9 +192,9 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto36/1200/900', caption: 'Foto 36', top: '8%', left: '72%', width: '18vw', rotate: 4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto37/1200/900', caption: 'Foto 37', top: '56%', left: '16%', width: '16vw', rotate: -3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto38/1200/900', caption: 'Foto 38', top: '64%', left: '66%', width: '12vw', rotate: -5, depth: 0.2 },
+      { src: `${FOTOS}cap15/1.webp`, caption: '', top: '19%', left: '18%', width: '12vw', ratio: '3 / 4', rotate: -4, depth: 0.7 },
+      { src: `${FOTOS}cap15/2.webp`, caption: '', top: '66%', left: '76%', width: '13vw', ratio: '3 / 4', rotate: 3, depth: -0.6 },
+      { src: `${FOTOS}cap15/3.webp`, caption: '', top: '62%', left: '12%', width: '11vw', ratio: '3 / 4', rotate: 5, depth: 0.2 },
     ],
   },
   {
@@ -238,10 +206,10 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto39/1200/900', caption: 'Foto 39', top: '8%', left: '8%', width: '19vw', rotate: -5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto40/1200/900', caption: 'Foto 40', top: '12%', left: '70%', width: '15vw', rotate: 4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto41/1200/900', caption: 'Foto 41', top: '60%', left: '18%', width: '14vw', rotate: 3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto42/1200/900', caption: 'Foto 42', top: '56%', left: '64%', width: '18vw', rotate: -3, depth: 0.9 },
+      { src: `${FOTOS}cap16/1.webp`, caption: '', top: '15%', left: '17%', width: '11vw', ratio: '3 / 4', rotate: -4, depth: 0.4 },
+      { src: `${FOTOS}cap16/2.webp`, caption: '', top: '9%', left: '77%', width: '12vw', ratio: '3 / 4', rotate: 5, depth: -0.5 },
+      { src: `${FOTOS}cap16/3.webp`, caption: '', top: '66%', left: '68%', width: '17vw', ratio: '3 / 2', rotate: -3, depth: 0.3 },
+      { src: `${FOTOS}cap16/4.webp`, caption: '', top: '63%', left: '12%', width: '12vw', ratio: '3 / 4', rotate: 3, depth: -0.8 },
     ],
   },
   {
@@ -254,9 +222,9 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto43/1200/900', caption: 'Foto 43', top: '8%', left: '72%', width: '18vw', rotate: 4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto44/1200/900', caption: 'Foto 44', top: '56%', left: '16%', width: '16vw', rotate: -3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto45/1200/900', caption: 'Foto 45', top: '64%', left: '66%', width: '12vw', rotate: -5, depth: 0.2 },
+      { src: `${FOTOS}cap17/1.webp`, caption: '', top: '19%', left: '70%', width: '12vw', ratio: '3 / 4', rotate: 4, depth: 0.7 },
+      { src: `${FOTOS}cap17/2.webp`, caption: '', top: '66%', left: '12%', width: '13vw', ratio: '3 / 4', rotate: -3, depth: -0.6 },
+      { src: `${FOTOS}cap17/3.webp`, caption: '', top: '62%', left: '77%', width: '11vw', ratio: '3 / 4', rotate: -5, depth: 0.2 },
     ],
   },
   {
@@ -269,9 +237,9 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto46/1200/900', caption: 'Foto 46', top: '8%', left: '10%', width: '18vw', rotate: -4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto47/1200/900', caption: 'Foto 47', top: '56%', left: '68%', width: '16vw', rotate: 3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto48/1200/900', caption: 'Foto 48', top: '64%', left: '22%', width: '12vw', rotate: 5, depth: 0.2 },
+      { src: `${FOTOS}cap18/1.webp`, caption: '', top: '66%', left: '10%', width: '15vw', ratio: '4 / 3', rotate: -4, depth: -0.6 },
+      { src: `${FOTOS}cap18/2.webp`, caption: '', top: '16%', left: '77%', width: '9vw', ratio: '9 / 16', rotate: 4, depth: 0 },
+      { src: `${FOTOS}cap18/3.webp`, caption: '', top: '62%', left: '77%', width: '11vw', ratio: '3 / 4', rotate: 5, depth: 0.2 },
     ],
   },
   {
@@ -283,10 +251,10 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto49/1200/900', caption: 'Foto 49', top: '8%', left: '73%', width: '19vw', rotate: 5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto50/1200/900', caption: 'Foto 50', top: '12%', left: '15%', width: '15vw', rotate: -4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto51/1200/900', caption: 'Foto 51', top: '60%', left: '68%', width: '14vw', rotate: -3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto52/1200/900', caption: 'Foto 52', top: '56%', left: '18%', width: '18vw', rotate: 3, depth: 0.9 },
+      { src: `${FOTOS}cap19/1.webp`, caption: '', top: '15%', left: '17%', width: '11vw', ratio: '3 / 4', rotate: -4, depth: 0.4 },
+      { src: `${FOTOS}cap19/2.webp`, caption: '', top: '9%', left: '77%', width: '12vw', ratio: '3 / 4', rotate: 5, depth: -0.5 },
+      { src: `${FOTOS}cap19/3.webp`, caption: '', top: '63%', left: '12%', width: '12vw', ratio: '3 / 4', rotate: 3, depth: -0.8 },
+      { src: `${FOTOS}cap19/4.webp`, caption: '', top: '67%', left: '76%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: 0.4 },
     ],
   },
   {
@@ -298,10 +266,10 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto53/1200/900', caption: 'Foto 53', top: '8%', left: '8%', width: '19vw', rotate: -5, depth: 0.6 },
-      { src: 'https://picsum.photos/seed/foto54/1200/900', caption: 'Foto 54', top: '12%', left: '70%', width: '15vw', rotate: 4, depth: -0.5 },
-      { src: 'https://picsum.photos/seed/foto55/1200/900', caption: 'Foto 55', top: '60%', left: '18%', width: '14vw', rotate: 3, depth: -0.9 },
-      { src: 'https://picsum.photos/seed/foto56/1200/900', caption: 'Foto 56', top: '56%', left: '64%', width: '18vw', rotate: -3, depth: 0.9 },
+      { src: `${FOTOS}cap20/1.webp`, caption: '', top: '15%', left: '72%', width: '11vw', ratio: '3 / 4', rotate: 4, depth: 0.4 },
+      { src: `${FOTOS}cap20/2.webp`, caption: '', top: '9%', left: '11%', width: '12vw', ratio: '3 / 4', rotate: -5, depth: -0.5 },
+      { src: `${FOTOS}cap20/3.webp`, caption: '', top: '63%', left: '77%', width: '12vw', ratio: '3 / 4', rotate: -3, depth: -0.8 },
+      { src: `${FOTOS}cap20/4.webp`, caption: '', top: '67%', left: '12%', width: '12vw', ratio: '3 / 4', rotate: 3, depth: 0.4 },
     ],
   },
   {
@@ -314,9 +282,9 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto57/1200/900', caption: 'Foto 57', top: '8%', left: '72%', width: '18vw', rotate: 4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto58/1200/900', caption: 'Foto 58', top: '56%', left: '16%', width: '16vw', rotate: -3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto59/1200/900', caption: 'Foto 59', top: '64%', left: '66%', width: '12vw', rotate: -5, depth: 0.2 },
+      { src: `${FOTOS}cap21/1.webp`, caption: '', top: '17%', left: '72%', width: '9vw', ratio: '9 / 16', rotate: 4, depth: 0.3 },
+      { src: `${FOTOS}cap21/2.webp`, caption: '', top: '66%', left: '12%', width: '13vw', ratio: '3 / 4', rotate: -3, depth: -0.6 },
+      { src: `${FOTOS}cap21/3.webp`, caption: '', top: '62%', left: '77%', width: '11vw', ratio: '3 / 4', rotate: -5, depth: 0.2 },
     ],
   },
   {
@@ -329,9 +297,9 @@ export const chapters = [
     labelLeft: 'Una mirada atrás',
     labelRight: 'Un momento para recordar',
     photos: [
-      { src: 'https://picsum.photos/seed/foto60/1200/900', caption: 'Foto 60', top: '8%', left: '10%', width: '18vw', rotate: -4, depth: 0.7 },
-      { src: 'https://picsum.photos/seed/foto61/1200/900', caption: 'Foto 61', top: '56%', left: '68%', width: '16vw', rotate: 3, depth: -0.6 },
-      { src: 'https://picsum.photos/seed/foto62/1200/900', caption: 'Foto 62', top: '64%', left: '22%', width: '12vw', rotate: 5, depth: 0.2 },
+      { src: `${FOTOS}cap22/1.webp`, caption: '', top: '19%', left: '18%', width: '12vw', ratio: '3 / 4', rotate: -4, depth: 0.5 },
+      { src: `${FOTOS}cap22/2.webp`, caption: '', top: '62%', left: '78%', width: '9vw', ratio: '9 / 16', rotate: 3, depth: -0.6 },
+      { src: `${FOTOS}cap22/3.webp`, caption: '', top: '62%', left: '12%', width: '11vw', ratio: '3 / 4', rotate: 5, depth: 0.2 },
     ],
   },
   {

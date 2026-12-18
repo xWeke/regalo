@@ -1,7 +1,10 @@
+import SoundToggle from './SoundToggle'
+
 export default function Header({ mark = 'Para ti', backVisible = false, onBack }) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-start justify-between px-6 py-8 sm:px-10">
       <span className="pointer-events-auto font-display text-lg tracking-tight">{mark}</span>
+      <SoundToggle />
       <button
         type="button"
         onClick={onBack}
@@ -13,7 +16,9 @@ export default function Header({ mark = 'Para ti', backVisible = false, onBack }
         }`}
       >
         <span className="inline-block h-px w-8 bg-current transition-all group-hover:w-12" />
-        Volver al inicio
+        {/* En móvil, corto: si no, choca con el botón de sonido */}
+        <span className="sm:hidden">Inicio</span>
+        <span className="hidden sm:inline">Volver al inicio</span>
       </button>
     </header>
   )

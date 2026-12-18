@@ -4,6 +4,13 @@ import { gsap } from 'gsap'
 // Separación en Z entre la foto más lejana (depth -1) y la más cercana (depth 1).
 export const DEPTH_UNIT = 380
 
+// Alto máximo de una foto (en vh, antes de la perspectiva) y ratio '3 / 4' → 0.75.
+const MAX_ALTO_VH = 22
+const ratioNum = (ratio = '4 / 3') => {
+  const [a, b] = String(ratio).split('/').map(Number)
+  return b ? a / b : a
+}
+
 export default function PhotoCollage({ photos, phase, onOpen }) {
   const rootRef = useRef(null)
   const tlRef = useRef(null)
@@ -75,7 +82,9 @@ export default function PhotoCollage({ photos, phase, onOpen }) {
             pointerEvents: phase === 2 ? 'auto' : 'none',
             top: photo.top,
             left: photo.left,
-            width: photo.width,
+            // El ancho viene en vw, pero también se limita por la altura de pantalla: en
+            // pantallas anchas y bajas las fotos verticales llegaban hasta el título.
+            width: `min(${photo.width}, calc(${MAX_ALTO_VH}vh * ${ratioNum(photo.ratio)}))`,
             aspectRatio: photo.ratio ?? '4 / 3',
             backfaceVisibility: 'hidden',
           }}
